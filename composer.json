@@ -1,0 +1,29 @@
+{
+    "name": "shiromae/line-weekly-report",
+    "description": "LINE\u9031\u6b21\u30ec\u30dd\u30fc\u30c8\u30b7\u30b9\u30c6\u30e0",
+    "type": "project",
+    "require": {
+        "php": "^8.3",
+        "ext-pdo": "*",
+        "ext-pdo_sqlite": "*",
+        "ext-json": "*",
+        "ext-hash": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lwr\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Lwr\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    }
+}

@@ -1,0 +1,61 @@
+{
+  "destination": "U1234567890abcdef",
+  "events": [
+    {
+      "type": "message",
+      "message": {
+        "type": "text",
+        "id": "468789577898262541",
+        "text": "食べたいリスト1: https://www.youtube.com/shorts/xxx"
+      },
+      "webhookEventId": "01TESTEVENT00000000000010",
+      "deliveryContext": { "isRedelivery": false },
+      "timestamp": 1747800010000,
+      "source": {
+        "type": "group",
+        "groupId": "Ca56f94637cTESTGROUP01",
+        "userId": "U4af4980629TESTUSER01"
+      },
+      "replyToken": "38ef843bde154d9b91c21320ffd17a0f",
+      "mode": "active"
+    },
+    {
+      "type": "message",
+      "message": {
+        "type": "sticker",
+        "id": "468789577898262542",
+        "packageId": "1",
+        "stickerId": "1"
+      },
+      "webhookEventId": "01TESTEVENT00000000000011",
+      "deliveryContext": { "isRedelivery": false },
+      "timestamp": 1747800011000,
+      "source": {
+        "type": "group",
+        "groupId": "Ca56f94637cTESTGROUP01",
+        "userId": "U4af4980629TESTUSER02"
+      },
+      "replyToken": "38ef843bde154d9b91c21320ffd17a0f",
+      "mode": "active"
+    },
+    {
+      "type": "message",
+      "message": {
+        "type": "text",
+        "id": "468789577898262543",
+        "text": "行きたい場所: https://twitter.com/example/status/123",
+        "quotedMessageId": "468789577898262541"
+      },
+      "webhookEventId": "01TESTEVENT00000000000012",
+      "deliveryContext": { "isRedelivery": false },
+      "timestamp": 1747800012000,
+      "source": {
+        "type": "group",
+        "groupId": "Ca56f94637cTESTGROUP01",
+        "userId": "U4af4980629TESTUSER02"
+      },
+      "replyToken": "38ef843bde154d9b91c21320ffd17a0f",
+      "mode": "active"
+    }
+  ]
+}

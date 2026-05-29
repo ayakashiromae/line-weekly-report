@@ -1,0 +1,30 @@
+# 環境変数
+.env
+
+# データ・出力
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/*.log
+exports/*.md
+reports/*.md
+
+# Composer
+vendor/
+# composer.lock は基本コミット推奨だが、運用方針次第なのでひとまずignoreなし
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ログ
+*.log
+
+# テスト用Vault・エラーログ
+data/test_vault/
+data/errors/

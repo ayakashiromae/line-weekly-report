@@ -1,0 +1,22 @@
+{
+  "destination": "U1234567890abcdef",
+  "events": [
+    {
+      "type": "message",
+      "message": {
+        "type": "text",
+        "id": "468789577898262540",
+        "text": "個人チャットからのメッセージ。保存されてはいけない。"
+      },
+      "webhookEventId": "01TESTEVENT00000000000003",
+      "deliveryContext": { "isRedelivery": false },
+      "timestamp": 1747800002000,
+      "source": {
+        "type": "user",
+        "userId": "U4af4980629TESTUSER01"
+      },
+      "replyToken": "38ef843bde154d9b91c21320ffd17a0f",
+      "mode": "active"
+    }
+  ]
+}

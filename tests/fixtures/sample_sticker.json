@@ -1,0 +1,24 @@
+{
+  "destination": "U1234567890abcdef",
+  "events": [
+    {
+      "type": "message",
+      "message": {
+        "type": "sticker",
+        "id": "468789577898262599",
+        "packageId": "1",
+        "stickerId": "1"
+      },
+      "webhookEventId": "01TESTEVENT00000000000002",
+      "deliveryContext": { "isRedelivery": false },
+      "timestamp": 1747800001000,
+      "source": {
+        "type": "group",
+        "groupId": "Ca56f94637cTESTGROUP01",
+        "userId": "U4af4980629TESTUSER01"
+      },
+      "replyToken": "38ef843bde154d9b91c21320ffd17a0f",
+      "mode": "active"
+    }
+  ]
+}
