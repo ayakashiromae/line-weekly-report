@@ -19,6 +19,7 @@ use Lwr\Config;
 use Lwr\Database;
 use Lwr\HealthMetricsRepository;
 use Lwr\HealthPayloadValidator;
+use Lwr\SleepAnalyzer;
 use Lwr\Logger;
 
 set_error_handler(function ($severity, $message, $file, $line) {
@@ -102,7 +103,24 @@ try {
     $repo = new HealthMetricsRepository($pdo);
 
     $data = $result['data'];
-    $ok = $repo->save($data['user_alias'], $data['recorded_date'], $data['metrics']);
+
+    // sleep_raw があれば SleepAnalyzer で集計して metrics に統合
+    $metrics = $data['metrics'];
+    if (!empty($data['sleep_raw'])) {
+        $analyzer = new SleepAnalyzer($logger);
+        $sleepMetrics = $analyzer->analyze($data['sleep_raw'], $data['recorded_date']);
+        if (!empty($sleepMetrics)) {
+            // 睡眠集計を metrics にマージ(既存キーがあれば集計値を優先)
+            $metrics = array_merge($metrics, $sleepMetrics);
+        } else {
+            $logger->warning('sleep_raw provided but analysis yielded no metrics', [
+                'user_alias'    => $data['user_alias'],
+                'recorded_date' => $data['recorded_date'],
+            ]);
+        }
+    }
+
+    $ok = $repo->save($data['user_alias'], $data['recorded_date'], $metrics);
 
     if (!$ok) {
         throw new RuntimeException('save returned false');
@@ -111,7 +129,7 @@ try {
     $logger->info('Health metrics saved', [
         'user_alias'    => $data['user_alias'],
         'recorded_date' => $data['recorded_date'],
-        'keys'          => array_keys($data['metrics']),
+        'keys'          => array_keys($metrics),
     ]);
 
     http_response_code(200);

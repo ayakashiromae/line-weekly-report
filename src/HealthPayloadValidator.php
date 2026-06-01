@@ -12,17 +12,18 @@ namespace Lwr;
  *     "recorded_date": "2026-05-27",   // 必須、YYYY-MM-DD形式
  *     "steps": 1503,                   // 任意、metricsとして扱う
  *     "sleep_hours": 7.5,              // 任意、metricsとして扱う
- *     ...                              // user_alias と recorded_date 以外は全部metricsへ
+ *     "sleep_raw": "{...}{...}",        // 任意、睡眠生サンプル(SleepAnalyzerで集計、metricsに直接含めない)
+ *     ...                              // 予約キー以外は全部metricsへ
  *   }
  *
  * iOSショートカットでネストされた辞書を組むのが煩雑なため、
- * フラット構造を採用。サーバ側で user_alias / recorded_date を分離して
- * 残りを metrics として保存する。
+ * フラット構造を採用。サーバ側で user_alias / recorded_date / sleep_raw を分離して
+ * 残りを metrics として保存する。sleep_raw は別途 SleepAnalyzer で解析する。
  */
 final class HealthPayloadValidator
 {
     /** @var string[] 予約キー(metricsに含めない) */
-    private const RESERVED_KEYS = ['user_alias', 'recorded_date'];
+    private const RESERVED_KEYS = ['user_alias', 'recorded_date', 'sleep_raw'];
 
     /**
      * @param mixed $payload json_decode済みのデータ
@@ -63,8 +64,12 @@ final class HealthPayloadValidator
             $metrics[$key] = self::coerceNumericIfPossible($value);
         }
 
-        if (empty($metrics)) {
-            $errors[] = 'no metrics found (need at least one key other than user_alias and recorded_date)';
+        // metricsが空でも、sleep_raw があれば許容(睡眠だけ送るケース)
+        $sleepRaw = $payload['sleep_raw'] ?? null;
+        $hasSleepRaw = is_string($sleepRaw) && $sleepRaw !== '';
+
+        if (empty($metrics) && !$hasSleepRaw) {
+            $errors[] = 'no metrics found (need at least one metric key or sleep_raw)';
         }
 
         if (!empty($errors)) {
@@ -78,6 +83,7 @@ final class HealthPayloadValidator
                 'user_alias'    => $userAlias,
                 'recorded_date' => $recordedDate,
                 'metrics'       => $metrics,
+                'sleep_raw'     => $hasSleepRaw ? $sleepRaw : null,
             ],
         ];
     }

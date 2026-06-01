@@ -28,3 +28,6 @@ Thumbs.db
 # テスト用Vault・エラーログ
 data/test_vault/
 data/errors/
+# Windows ADS (ダウンロードファイルのゾーン識別子)
+*:Zone.Identifier
+*.Zone.Identifier
