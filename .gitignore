@@ -31,3 +31,4 @@ data/errors/
 # Windows ADS (ダウンロードファイルのゾーン識別子)
 *:Zone.Identifier
 *.Zone.Identifier
+*.bak

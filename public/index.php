@@ -10,7 +10,7 @@ $sqliteAvailable = extension_loaded('pdo_sqlite') ? '✅ 利用可能' : '❌ �
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>LINE週次レポートシステム - Health Check (職場PC)</title>
+    <title>LINE週次レポートシステム - Health Check</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -28,7 +28,7 @@ $sqliteAvailable = extension_loaded('pdo_sqlite') ? '✅ 利用可能' : '❌ �
     </style>
 </head>
 <body>
-    <h1>🎉 LINE週次レポートシステム(職場PC版)</h1>
+    <h1>🎉 LINE週次レポートシステム</h1>
     <p class="ok">Nginx + PHP + Docker、すべて稼働中。タスク完了!</p>
 
     <table>
@@ -40,6 +40,6 @@ $sqliteAvailable = extension_loaded('pdo_sqlite') ? '✅ 利用可能' : '❌ �
         <tr><th>ホスト</th><td><?= htmlspecialchars(gethostname()) ?></td></tr>
     </table>
 
-    <p class="footer">クルーくんと殿の協働の証。 by Claude × しろまえ(職場PC)</p>
+    <p class="footer">クルーくんと殿の協働の証。 by Claude × しろまえ</p>
 </body>
 </html>

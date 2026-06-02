@@ -16,7 +16,7 @@ JSON形式のみで出力してください。前置き・後置きの説明文�
   "summary": "一週間の全体サマリ(2〜4文)",
   "members": [
     {
-      "alias": "しろまえ",
+      "alias": "shiromae",
       "display_name": "しろまえ",
       "subjective": "LINE発言から読み取れる主観的な体調・気分の所見(2〜3文)",
       "observation": "ヘルスケア数値と主観を統合した所見(2〜4文、丁寧めの説明調)",
@@ -24,12 +24,17 @@ JSON形式のみで出力してください。前置き・後置きの説明文�
     }
   ],
   "food_list": [
-    {"name": "項目名", "url": "https://...(任意)", "added_by": "しろまえ", "date": "YYYY-MM-DD"}
+    {"name": "項目名", "url": "https://...(任意)", "added_by": "shiromae", "date": "YYYY-MM-DD"}
   ],
   "place_list": [ {"name": "...", "url": "...", "added_by": "...", "date": "..."} ],
   "want_list": [ {"name": "...", "url": "...", "added_by": "...", "date": "..."} ],
   "notes": ["その他特記事項(任意、配列)"]
 }
+
+【alias の扱い(重要)】
+- alias は必ず入力データ(ヘルスケアデータの [ ] ラベルや発言者)で使われている英字の識別子（例: shiromae, kake）をそのまま使うこと。
+- display_name には日本語の表示名を入れてよいが、alias と added_by は必ず英字 alias を使う。
+- 入力に無い alias を創作しない。
 
 【記述スタイル】
 - 丁寧めの説明調(医療従事者にも読まれることを想定)

@@ -24,7 +24,7 @@ final class NotificationService
      *
      * @param array<string,mixed> $context
      */
-    public function notifyError(string $message, array $context = []): void
+    public function notifyError(string $message, array $context = [], string $subject = '週次レポート生成失敗'): void
     {
         $this->writeFileLog('ERROR', $message, $context);
 
@@ -32,7 +32,7 @@ final class NotificationService
             $ts = (new \DateTimeImmutable('now', new \DateTimeZone('Asia/Tokyo')))->format('Y-m-d H:i');
             $this->messenger->pushText(
                 $this->notifyUserId,
-                "[ERROR] 週次レポート生成失敗 ({$ts})\n{$message}"
+                "[ERROR] {$subject} ({$ts})\n{$message}"
             );
         }
     }
